@@ -1,4 +1,8 @@
-<title>OPPOTTA website preview</title>
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPPOTTA | Printing, designing and photocopying in Kuruman</title>
 <meta name="claude:search" content="A one-page business website for a printing, designing and photocopying station. It shows services with prices and turnaround times, sublimation printing, a photo gallery, opening hours and contact details, in blue, red and yellow with scroll animations. Also known as a small business landing page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap">
 <style>
@@ -506,6 +510,55 @@ html:not(.js) .site-header { position: static; }
 .map-card:hover .map-go { gap: 0.7rem; }
 @media (max-width: 39.99rem) { .map-card { flex-wrap: wrap; } .map-text { flex-basis: calc(100% - 4.5rem); } .map-go { margin-left: auto; } }
 @media (prefers-reduced-motion: no-preference) { .map-pin { animation: float-y 4s ease-in-out infinite; } }
+
+/* Phone: larger, easier-to-read text */
+@media (max-width: 39.99rem) {
+  body { font-size: 1.0625rem; line-height: 1.65; }
+  h1 { font-size: clamp(1.75rem, 7.5vw, 2.4rem); }
+  h2 { font-size: clamp(1.9rem, 7.5vw, 2.5rem); }
+  h3 { font-size: 1.25rem; }
+  .brand { font-size: 1.2rem; }
+  .status { font-size: 0.98rem; }
+  .site-nav a { font-size: 1.1rem; padding-block: 0.7rem; }
+  .hero-pill { font-size: 0.95rem; }
+  .lead { font-size: 1.15rem; }
+  .win-title { font-size: 1.02rem; }
+  .note dt { font-size: 0.9rem; }
+  .note dd { font-size: 1.02rem; white-space: normal; overflow-wrap: anywhere; }
+  .note.is-today::before { font-size: 0.72rem; }
+  .why-card h3 { font-size: 1.8rem; }
+  .why-card p { font-size: 1.1rem; max-width: 19rem; }
+  .mock { font-size: 0.95rem; }
+  .chip { font-size: 0.86rem; }
+  .days b { font-size: 0.82rem; }
+  .mock-line { font-size: 0.9rem; }
+  .mock-line strong, .mock-b strong { font-size: 1.12rem; }
+  .bar-row span { font-size: 0.88rem; }
+  .svc h3 { font-size: 1.18rem; }
+  .svc-info dt { font-size: 0.8rem; }
+  .svc-info dd { font-size: 1.05rem; }
+  .svc-note { font-size: 1rem; }
+  .section-sub { font-size: 1.12rem; }
+  .table-title { font-size: 1.5rem; }
+  .about-kicker { font-size: 0.95rem; }
+  .price-table th, .price-table td { font-size: 1.05rem; }
+  .sub-inner h3 { font-size: 1.4rem; }
+  .sub-inner p { font-size: 1.02rem; }
+  .g-card { font-size: 0.98rem; }
+  .g-photo figcaption { font-size: 1.02rem; }
+  .hours div { font-size: 1.05rem; }
+  .serve-head h3 { font-size: 1.55rem; }
+  .serve-card p { font-size: 1.1rem; }
+  .serve-list li { font-size: 1.05rem; }
+  .steps li { font-size: 1.08rem; }
+  .steps li::before { font-size: 1rem; }
+  .about-card p { font-size: 1.12rem; }
+  .map-text strong { font-size: 1.32rem; }
+  .map-text span { font-size: 1.05rem; }
+  .f-name { font-size: 1.28rem; }
+  .f-title { font-size: 0.88rem; }
+  .f-bottom { font-size: 0.98rem; }
+}
 </style>
 
   <a class="skip-link" href="#main">Skip to content</a>

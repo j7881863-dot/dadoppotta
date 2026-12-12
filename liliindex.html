@@ -527,7 +527,7 @@ html:not(.js) .site-header { position: static; }
   .lead { font-size: 1.15rem; }
   .win-title { font-size: 1.02rem; }
   .note dt { font-size: 0.9rem; }
-  .note dd { font-size: 1.02rem; white-space: normal; overflow-wrap: anywhere; }
+  .note dd { font-size: 1.1rem; }
   .note.is-today::before { font-size: 0.72rem; }
   .why-card h3 { font-size: 1.8rem; }
   .why-card p { font-size: 1.1rem; max-width: 19rem; }
@@ -561,6 +561,27 @@ html:not(.js) .site-header { position: static; }
   .f-name { font-size: 1.28rem; }
   .f-title { font-size: 0.88rem; }
   .f-bottom { font-size: 0.98rem; }
+}
+
+/* Phone: everything in a single vertical column */
+@media (max-width: 39.99rem) {
+  .hero-brand { flex-direction: column; gap: 1.1rem; }
+  .hero h1 { text-align: center; }
+  .hero-logo { width: 5.5rem; }
+  .hero .button-row { flex-direction: column; align-items: center; }
+  .hero .button-row .btn { width: 100%; max-width: 20rem; }
+  .win-bar { justify-content: center; text-align: center; }
+  .win-bar .status { margin-left: 0; width: 100%; }
+  .win-cards { grid-template-columns: 1fr; gap: 0.6rem; padding-bottom: 0.8rem; }
+  .note { min-height: 0; padding: 0.75rem 1rem; border-bottom-width: 5px; border-radius: 16px; text-align: left; }
+  .note::after { display: none; }
+  .note.is-today::before { position: static; display: inline-block; margin-bottom: 0.35rem; }
+  .sub-row { flex-direction: column; overflow: visible; scroll-snap-type: none; padding-inline: 0; }
+  .sub-card { flex: none; width: 100%; }
+  .sub-inner { min-height: 0; }
+  .gallery-track { flex-direction: column; align-items: stretch; overflow: visible; padding: 0.75rem 1rem 1.75rem; -webkit-mask-image: none; mask-image: none; }
+  .gallery-track .g-card { flex: none; align-self: stretch; width: auto; height: auto; min-height: 11rem; margin: 0; }
+  .gallery-track .g-card.g-photo { height: 18rem; }
 }
 </style>
 
@@ -1172,7 +1193,8 @@ html:not(.js) .site-header { position: static; }
   /* Gallery: a slow, endless drift that stops when the visitor touches it */
   var track = document.getElementById("gallery-track");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (track && !reduceMotion) {
+  var isPhone = window.matchMedia && window.matchMedia("(max-width: 39.99rem)").matches;
+  if (track && !reduceMotion && !isPhone) {
     var originals = Array.prototype.slice.call(track.children);
     originals.forEach(function (card) {
       var copy = card.cloneNode(true);

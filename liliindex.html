@@ -583,6 +583,21 @@ html:not(.js) .site-header { position: static; }
   .gallery-track .g-card { flex: none; align-self: stretch; width: auto; height: auto; min-height: 11rem; margin: 0; }
   .gallery-track .g-card.g-photo { height: 18rem; }
 }
+
+/* WhatsApp and email contact buttons */
+.contact-btns { display: grid; gap: 0.6rem; margin: 0.25rem 0 1rem; }
+.ct-btn { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; border-radius: 16px; color: var(--white); text-decoration: none; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; box-shadow: var(--shadow-soft); transition: transform 0.2s, filter 0.2s; }
+.ct-btn:hover { color: var(--white); transform: translateY(-2px); filter: brightness(1.06); }
+.ct-btn span { display: flex; flex-direction: column; min-width: 0; }
+.ct-btn small { font-size: 0.78rem; font-weight: 600; opacity: 0.9; letter-spacing: 0.04em; text-transform: uppercase; }
+.ct-btn span, .ct-btn span * { overflow-wrap: normal; word-break: normal; }
+.ct-addr { display: block; font-weight: 700; }
+.ct-addr i { display: inline-block; font-style: normal; }
+.ct-ico { flex: none; width: 2rem; height: 2rem; }
+.ct-wa { background: #1ea952; }
+.ct-mail { background: var(--blue); }
+.f-ico.f-wa { fill: currentColor; stroke: none; color: #25d366; }
+@media (max-width: 39.99rem) { .ct-btn { font-size: 1.08rem; padding: 0.85rem 1rem; } .ct-btn small { font-size: 0.85rem; } }
 </style>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -882,8 +897,10 @@ html:not(.js) .site-header { position: static; }
         <div class="cards cards-2">
           <div class="card">
             <h3>Get in touch</h3>
-            <p>Phone: <a href="tel:+27648429058">+27 64 842 9058</a></p>
-            <p>Email: <a href="mailto:oppottaprinter@gmail.com">oppottaprinter@gmail.com</a></p>
+            <div class="contact-btns">
+              <a class="ct-btn ct-wa" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp: +27 64 842 9058"><svg class="ct-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8zM8.6 7.3c-.2 0-.5.07-.76.35-.26.28-1 .97-1 2.37s1.02 2.75 1.16 2.94c.14.19 1.98 3.16 4.9 4.3 2.42.96 2.92.77 3.44.72.52-.05 1.7-.7 1.93-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.33-.28-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.28-.74.93-.9 1.12-.17.19-.33.21-.62.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.41-1.68-1.58-1.96-.17-.28-.02-.43.12-.57.13-.13.28-.33.43-.5.14-.17.19-.28.28-.47.1-.19.05-.36-.02-.5-.07-.14-.62-1.55-.87-2.11-.22-.52-.45-.45-.62-.46h-.53z"/></svg><span><small>WhatsApp</small>+27 64 842 9058</span></a>
+              <a class="ct-btn ct-mail" href="mailto:oppottaprinter@gmail.com?subject=Enquiry%20from%20your%20website" aria-label="Send us an email: oppottaprinter@gmail.com"><svg class="ct-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Email</small><b class="ct-addr"><i>oppottaprinter@</i><i>gmail.com</i></b></span></a>
+            </div>
             <p>Social media: [TO PROVIDE: social media links]</p>
             <address>Corner Tsening Road &amp; Bree Street, Segonyana Mall,<br>Kuruman, Northern Cape, 8460, South Africa</address>
           </div>
@@ -927,8 +944,8 @@ html:not(.js) .site-header { position: static; }
       <div class="f-col">
         <h2 class="f-title">Contact</h2>
         <ul class="f-list">
-          <li class="f-line"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+27648429058">+27 64 842 9058</a></li>
-          <li class="f-line"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:oppottaprinter@gmail.com">oppottaprinter@gmail.com</a></li>
+          <li class="f-line"><svg class="f-ico f-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8zM8.6 7.3c-.2 0-.5.07-.76.35-.26.28-1 .97-1 2.37s1.02 2.75 1.16 2.94c.14.19 1.98 3.16 4.9 4.3 2.42.96 2.92.77 3.44.72.52-.05 1.7-.7 1.93-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.33-.28-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.28-.74.93-.9 1.12-.17.19-.33.21-.62.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.41-1.68-1.58-1.96-.17-.28-.02-.43.12-.57.13-.13.28-.33.43-.5.14-.17.19-.28.28-.47.1-.19.05-.36-.02-.5-.07-.14-.62-1.55-.87-2.11-.22-.52-.45-.45-.62-.46h-.53z"/></svg><a href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp: +27 64 842 9058">WhatsApp: +27 64 842 9058</a></li>
+          <li class="f-line"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:oppottaprinter@gmail.com?subject=Enquiry%20from%20your%20website">oppottaprinter@gmail.com</a></li>
           <li class="f-line"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span>[TO PROVIDE: social media links]</span></li>
         </ul>
       </div>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /liliindex.html
+
+Sitemap: https://oppottaprinter.com/sitemap.xml

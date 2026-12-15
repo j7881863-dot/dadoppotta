@@ -711,6 +711,48 @@ body.mail-open { overflow: hidden; }
   .mail-send { padding: 0.6rem 1.1rem; }
   .mail-attach { padding: 0.5rem 0.4rem; max-width: 7.5rem; }
 }
+
+/* WhatsApp welcome chat */
+.wc { position: fixed; inset: 0; z-index: 65; display: flex; align-items: flex-end; justify-content: flex-end; padding: 1rem; background: rgba(10, 20, 40, 0.35); }
+.wc[hidden] { display: none; }
+.wc-win { display: flex; flex-direction: column; width: min(23rem, 100%); max-height: calc(100vh - 2rem); overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); animation: mail-in 0.25s ease-out; }
+.wc-head { display: flex; align-items: center; gap: 0.7rem; padding: 0.75rem 0.6rem 0.75rem 0.9rem; background: #075e54; color: #fff; }
+.wc-avatar { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff url("favicon-192.png") center / cover; }
+.wc-who { flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.wc-who strong { font-size: 1.05rem; }
+.wc-status { font-size: 0.82rem; opacity: 0.9; }
+.wc-status.is-open::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.35rem; border-radius: 50%; background: #25d366; }
+.wc-x { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.wc-x:hover { background: rgba(255, 255, 255, 0.18); }
+.wc-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 0.9rem; background: #efeae2; background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px); background-size: 14px 14px; }
+.wc-msg { position: relative; display: none; max-width: 88%; padding: 0.6rem 0.8rem 1.2rem; border-radius: 0 10px 10px 10px; background: #fff; color: #111; font-size: 0.98rem; line-height: 1.45; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12); }
+.wc-msg::before { content: ""; position: absolute; top: 0; left: -8px; border: 8px solid transparent; border-top-color: #fff; border-right-color: #fff; border-width: 0 8px 8px 0; }
+.wc-msg p { margin: 0 0 0.35rem; }
+.wc-msg p:last-of-type { margin: 0; }
+.wc-time { position: absolute; right: 0.6rem; bottom: 0.3rem; font-size: 0.72rem; color: #667781; }
+.wc-typing { display: inline-flex; gap: 0.25rem; padding: 0.7rem 0.9rem; border-radius: 0 10px 10px 10px; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12); }
+.wc-typing i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #9aa0a6; animation: wc-dot 1s infinite ease-in-out; }
+.wc-typing i:nth-child(2) { animation-delay: 0.15s; }
+.wc-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wc-dot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.wc-opts { display: none; flex-direction: column; align-items: flex-end; gap: 0.45rem; margin-top: 0.9rem; }
+.wc.is-ready .wc-typing { display: none; }
+.wc.is-ready .wc-msg { display: block; animation: mail-in 0.25s ease-out; }
+.wc.is-ready .wc-opts { display: flex; animation: mail-in 0.35s ease-out; }
+.wc-opt { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.9rem; border: 1px solid #25d366; border-radius: 999px; background: #fff; color: #075e54; font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.wc-opt:hover, .wc-opt:focus-visible { background: #dcf8c6; }
+.wc-form { display: flex; gap: 0.5rem; padding: 0.6rem 0.7rem 0.3rem; background: #f0f2f5; }
+.wc-form input { flex: 1; min-width: 0; height: 2.6rem; padding: 0 1rem; border: 0; border-radius: 999px; background: #fff; font: inherit; color: #111; outline: 0; }
+.wc-form input:focus { box-shadow: 0 0 0 2px #25d366; }
+.wc-send { flex: none; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: #25d366; color: #fff; cursor: pointer; }
+.wc-send svg { width: 1.2rem; height: 1.2rem; }
+.wc-note { margin: 0; padding: 0 0.7rem 0.6rem; background: #f0f2f5; color: #667781; font-size: 0.75rem; text-align: center; }
+body.wc-open { overflow: hidden; }
+@media (max-width: 39.99rem) {
+  .wc { padding: 0; }
+  .wc-win { width: 100%; max-height: 88vh; border-radius: 16px 16px 0 0; }
+  .wc-form input { font-size: 1rem; }
+}
 </style>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1074,6 +1116,31 @@ body.mail-open { overflow: hidden; }
       </div>
     </section>
   </main>
+
+<div class="wc" id="wa-chat" hidden>
+  <div class="wc-win" role="dialog" aria-modal="true" aria-labelledby="wc-title">
+    <div class="wc-head">
+      <span class="wc-avatar" aria-hidden="true"></span>
+      <div class="wc-who"><strong id="wc-title">OPPOTTA</strong><span class="wc-status" data-open-status>Replies on WhatsApp</span></div>
+      <button type="button" class="wc-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="wc-body">
+      <div class="wc-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wc-msg">
+        <p><strong>👋 Welcome to OPPOTTA!</strong></p>
+        <p>Printing, designing and photocopying at Segonyana Mall, Kuruman.</p>
+        <p>What can we help you with today?</p>
+        <span class="wc-time"></span>
+      </div>
+      <div class="wc-opts"><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20I%20would%20like%20to%20print%20or%20photocopy%20a%20document." target="_blank" rel="noopener"><span aria-hidden="true">🖨️</span>Printing / copies</a><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20I%20would%20like%20a%20quote%20for%20printing%20on%20T-shirts%2C%20caps%20or%20mugs." target="_blank" rel="noopener"><span aria-hidden="true">👕</span>T-shirts, caps &amp; mugs</a><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20I%20need%20a%20design%20%28logo%2C%20flyer%2C%20poster%20or%20card%29." target="_blank" rel="noopener"><span aria-hidden="true">🎨</span>Design</a><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20I%20need%20help%20with%20typing%20a%20CV%20or%20a%20document." target="_blank" rel="noopener"><span aria-hidden="true">📄</span>CV &amp; typing</a><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20I%20need%20help%20with%20an%20online%20application." target="_blank" rel="noopener"><span aria-hidden="true">🌐</span>Online applications</a><a class="wc-opt" href="https://wa.me/27648429058?text=Hello%20OPPOTTA%2C%20" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>Something else</a></div>
+    </div>
+    <form class="wc-form" id="wc-form">
+      <input type="text" id="wc-input" placeholder="Type a message…" aria-label="Your message" autocomplete="off">
+      <button type="submit" class="wc-send" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20.5l18-8.5L3 3.5l0.01 6.6L15 12 3.01 13.9z"/></svg></button>
+    </form>
+    <p class="wc-note">Opens WhatsApp to send your message</p>
+  </div>
+</div>
 
 <div class="mail-overlay" id="mail-overlay" hidden>
   <form class="mail-win" id="mail-form" action="https://formsubmit.co/oppottaprinter@gmail.com" method="POST" enctype="multipart/form-data" role="dialog" aria-modal="true" aria-labelledby="mail-head-title">
@@ -1503,5 +1570,51 @@ body.mail-open { overflow: hidden; }
     setTimeout(function () { t.hidden = true; }, 7000);
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
   }
+})();
+</script>
+
+<script>
+/* WhatsApp welcome chat: every WhatsApp button opens it first */
+(function () {
+  var box = document.getElementById("wa-chat");
+  if (!box) return;
+  var WA = "https://wa.me/27648429058?text=";
+  var input = document.getElementById("wc-input");
+  var timer, lastFocus;
+  function show() {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add("wc-open");
+    box.classList.remove("is-ready");
+    var d = new Date(Date.now() + 2 * 3600 * 1000);
+    box.querySelector(".wc-time").textContent = ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2);
+    clearTimeout(timer);
+    timer = setTimeout(function () { box.classList.add("is-ready"); }, 900);
+    box.querySelector(".wc-x").focus();
+  }
+  function hide() {
+    box.hidden = true;
+    document.body.classList.remove("wc-open");
+    clearTimeout(timer);
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if (!a || box.contains(a)) return;
+    e.preventDefault();
+    show();
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target === box || e.target.closest(".wc-x")) hide();
+    else if (e.target.closest(".wc-opt")) setTimeout(hide, 300);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) hide(); });
+  document.getElementById("wc-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim();
+    window.open(WA + encodeURIComponent("Hello OPPOTTA, " + t), "_blank", "noopener");
+    input.value = "";
+    hide();
+  });
 })();
 </script>

@@ -32,15 +32,15 @@
   --yellow: #ffd100;
   --ink: #14181f;
   --graphite: #41413f;
-  --canvas: #fff6ec;
-  --sand: #fdebd7;
+  --canvas: #f6f8fe;
+  --sand: #eaf0fc;
   --white: #fff;
-  --line: #eadfce;
+  --line: #dbe3f3;
   --periwinkle: #b8caf5;
   --rose: #ffc9c4;
   --marigold: #fde99b;
-  --sky: #a7d3f2;
-  --green: #146c2e;
+  --sky: #c9d8f8;
+  --green: #0b3d91;
   --serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
   --shadow-card: 0 50px 40px rgba(0, 0, 0, 0.01), 0 50px 40px rgba(0, 0, 0, 0.02), 0 20px 40px rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.08);
   --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -152,8 +152,8 @@ html:not(.js) .site-header { position: static; }
 .hours-window { max-width: 62rem; margin: 1.5rem auto 0; padding: 0.7rem 0.8rem 0; border-radius: 18px 18px 0 0; background: rgba(255, 255, 255, 0.94); box-shadow: var(--shadow-card); text-align: left; animation: rise 1s 1.05s both; }
 .win-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; padding: 0 0.25rem 0.65rem; }
 .win-dots i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.3rem; border-radius: 50%; }
-.win-dots i:nth-child(1) { background: #ff5f57; }
-.win-dots i:nth-child(2) { background: #febc2e; }
+.win-dots i:nth-child(1) { background: var(--red); }
+.win-dots i:nth-child(2) { background: var(--yellow); }
 .win-dots i:nth-child(3) { background: #28c840; }
 .win-title { margin: 0; font-family: inherit; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; }
 .win-bar .status { margin-left: auto; }
@@ -256,7 +256,7 @@ html:not(.js) .site-header { position: static; }
 .sub { overflow: hidden; isolation: isolate; }
 .sub-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sa { position: absolute; display: block; }
-.sa-dots { left: -6%; top: 14%; width: 34%; height: 46%; background-color: #8fd0e4; background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.5px, transparent 1.8px); background-size: 9px 9px; clip-path: polygon(6% 14%, 24% 4%, 44% 16%, 66% 2%, 88% 12%, 100% 38%, 92% 64%, 100% 90%, 70% 100%, 40% 92%, 14% 100%, 0 76%, 8% 46%); opacity: 0.85; animation: drift 12s ease-in-out infinite; }
+.sa-dots { left: -6%; top: 14%; width: 34%; height: 46%; background-color: #9fb9ef; background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.5px, transparent 1.8px); background-size: 9px 9px; clip-path: polygon(6% 14%, 24% 4%, 44% 16%, 66% 2%, 88% 12%, 100% 38%, 92% 64%, 100% 90%, 70% 100%, 40% 92%, 14% 100%, 0 76%, 8% 46%); opacity: 0.85; animation: drift 12s ease-in-out infinite; }
 .sa-grid { right: -2%; top: 4%; width: 36%; height: 56%; background-image: linear-gradient(rgba(20, 24, 31, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 24, 31, 0.14) 1px, transparent 1px); background-size: 22px 22px; background-color: rgba(255, 255, 255, 0.55); clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 6% 70%, 0 40%); }
 .sa-paper { left: 36%; bottom: -8%; width: 22%; height: 52%; background: repeating-linear-gradient(180deg, #ffe58a 0 22px, #cfa800 22px 23px); clip-path: polygon(8% 10%, 28% 0, 52% 12%, 76% 2%, 96% 14%, 100% 100%, 0 100%); animation: drift 10s ease-in-out infinite reverse; }
 .sa-blue { right: 20%; bottom: -10%; width: 22%; height: 40%; background: var(--periwinkle); clip-path: polygon(0 40%, 18% 14%, 40% 30%, 62% 6%, 84% 24%, 100% 12%, 100% 100%, 0 100%); opacity: 0.9; }
@@ -287,7 +287,7 @@ html:not(.js) .site-header { position: static; }
 .g-card:nth-child(4n + 1) { background: var(--periwinkle) radial-gradient(rgba(255, 255, 255, 0.7) 1.2px, transparent 1.5px) 0 0 / 8px 8px; }
 .g-card:nth-child(4n + 2) { background: var(--marigold) repeating-linear-gradient(180deg, transparent 0 22px, rgba(11, 61, 145, 0.18) 22px 23px); }
 .g-card:nth-child(4n + 3) { background: var(--rose) radial-gradient(rgba(255, 255, 255, 0.7) 1.2px, transparent 1.5px) 0 0 / 8px 8px; }
-.g-card:nth-child(4n) { background: #d4ecf8 linear-gradient(rgba(11, 61, 145, 0.12) 1px, transparent 1px) 0 0 / 20px 20px; }
+.g-card:nth-child(4n) { background: #fff3bf linear-gradient(rgba(11, 61, 145, 0.12) 1px, transparent 1px) 0 0 / 20px 20px; }
 .g-ico { width: 2.2rem; height: 2.2rem; fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .terms { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.5rem; }
@@ -361,7 +361,7 @@ html:not(.js) .site-header { position: static; }
 .card p a, .card li a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.3s; }
 .card p a:hover, .card li a:hover { background-size: 100% 2px; }
 .price-table tbody tr { transition: background 0.2s; }
-.price-table tbody tr:hover { background: #fff8ef; }
+.price-table tbody tr:hover { background: #fffbe6; }
 
 @media (min-width: 40rem) {
   .chip-o { width: 3.6rem; height: 3.6rem; margin-right: 2.25rem; }
@@ -753,6 +753,42 @@ body.wc-open { overflow: hidden; }
   .wc-win { width: 100%; max-height: 88vh; border-radius: 16px 16px 0 0; }
   .wc-form input { font-size: 1rem; }
 }
+
+/* Brand colours: blue (primary), red and yellow (secondary) */
+.site-header { border-bottom: 0; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: linear-gradient(90deg, var(--blue) 0 60%, var(--red) 60% 80%, var(--yellow) 80%); }
+.win-dots i:nth-child(3) { background: var(--blue); }
+.chip-green { background: #dfe8fb; color: var(--blue); }
+.site-footer { background: var(--blue-dark); }
+.btn-wa, .ct-wa, .wa-fab { background: var(--blue); color: var(--white); }
+.btn-wa:hover, .ct-wa:hover { background: var(--blue-dark); color: var(--white); }
+.btn-wa .btn-ico, .ct-wa svg, .wa-fab svg { color: var(--yellow); }
+.wa-fab { box-shadow: 0 0 0 3px var(--yellow), 0 10px 24px rgba(11, 61, 145, 0.35); }
+.wa-fab:hover { background: var(--blue-dark); }
+.f-ico.f-wa { color: var(--yellow); }
+.cta-band { border: 2px dashed var(--blue); border-top: 6px solid var(--yellow); }
+.cta-band .btn-mailc { background: var(--red); border-color: var(--red); color: var(--white); }
+.cta-band .btn-mailc:hover { background: #8f0d17; border-color: #8f0d17; color: var(--white); }
+.btn-gmaps { background: var(--blue); } .btn-gmaps:hover { background: var(--blue-dark); }
+.btn-waze { background: var(--yellow); color: var(--blue-dark) !important; } .btn-waze:hover { background: #f0c400; }
+.wc-head { background: var(--blue); border-bottom: 4px solid var(--yellow); }
+.wc-status.is-open::before { background: var(--yellow); }
+.wc-body { background-color: #eef3ff; background-image: radial-gradient(rgba(11, 61, 145, 0.07) 1px, transparent 1px); }
+.wc-opt { border-color: var(--blue); color: var(--blue); }
+.wc-opt:hover, .wc-opt:focus-visible { background: #fffbe6; border-color: var(--red); color: var(--red); }
+.wc-send { background: var(--red); }
+.wc-send:hover { background: #8f0d17; }
+.wc-form input:focus { box-shadow: 0 0 0 2px var(--yellow); }
+.mail-head { border-bottom: 4px solid var(--yellow); }
+.mail-send { background: var(--red); } .mail-send:hover { background: #8f0d17; }
+::selection { background: var(--yellow); color: var(--blue-dark); }
+:focus-visible { outline-color: var(--yellow); }
+.hero .btn-wa { background: var(--yellow); color: var(--blue-dark); }
+.hero .btn-wa:hover { background: #f0c400; color: var(--blue-dark); }
+.hero .btn-wa .btn-ico { color: var(--blue-dark); }
+.price-table thead th { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.price-table tbody th { color: var(--blue); }
+.price-table td[data-label="Price"] { color: var(--red); font-weight: 700; }
 </style>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1098,8 +1134,8 @@ body.wc-open { overflow: hidden; }
             <g fill="#dfe8fb"><rect x="18" y="16" width="70" height="44" rx="8"/><rect x="104" y="16" width="96" height="44" rx="8"/><rect x="216" y="16" width="86" height="60" rx="8"/><rect x="18" y="76" width="70" height="88" rx="8"/><rect x="104" y="76" width="96" height="40" rx="8"/><rect x="216" y="92" width="86" height="72" rx="8"/><rect x="104" y="132" width="96" height="32" rx="8"/></g>
             <rect x="228" y="104" width="62" height="48" rx="6" fill="#ffd100" opacity=".55"/>
             <g stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M0 68h320M96 0v180M208 0v180M0 124h208"/></g>
-            <path class="route-glow" d="M40 150 C40 124 60 124 96 124 L96 68 L208 68 L208 100 C208 116 226 116 246 116" fill="none" stroke="#1ea952" stroke-opacity=".25" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="route-line" d="M40 150 C40 124 60 124 96 124 L96 68 L208 68 L208 100 C208 116 226 116 246 116" fill="none" stroke="#1ea952" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
+            <path class="route-glow" d="M40 150 C40 124 60 124 96 124 L96 68 L208 68 L208 100 C208 116 226 116 246 116" fill="none" stroke="#ffd100" stroke-opacity=".55" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="route-line" d="M40 150 C40 124 60 124 96 124 L96 68 L208 68 L208 100 C208 116 226 116 246 116" fill="none" stroke="#c1121f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
             <circle cx="40" cy="150" r="9" fill="#0b3d91"/><circle cx="40" cy="150" r="4" fill="#fff"/>
             <g class="route-pin"><path d="M258 120s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#c1121f"/><circle cx="258" cy="94" r="6" fill="#fff"/></g>
             <text x="259" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#14181f" font-family="system-ui, sans-serif">OPPOTTA</text>
